@@ -36,8 +36,7 @@ var PM = (function () {
         { id: "op_press", label: "0.06 MPa 압력 확인", type: "range", min: 0.048, max: 0.072, unit: "MPa", crit: "0.048 ~ 0.072" },
         { id: "op_vac", label: "−0.03 MPa 진공 확인", type: "range", min: -0.045, max: -0.024, unit: "MPa", crit: "−0.024 ~ −0.045" },
         { id: "op_hgb", label: "HGB 블랭크 (전원 ON 후 약 10분)", type: "adjust", min: 4800, max: 5200, unit: "", crit: "5000 ± 200" },
-        { id: "op_asb", label: "흡입 센서(ASP Sensor) Blank", type: "adjust", min: 4800, max: 5200, unit: "", crit: "5000 ± 200" },
-        { id: "op_assb", label: "흡입 센서(ASP Sensor) Sample−Blank", type: "adjust", min: 12500, max: 13500, unit: "", crit: "13000 ± 500" } ] },
+        { id: "op_asb", label: "흡입 센서(ASP Sensor) Blank", type: "adjust", min: 4800, max: 5200, unit: "", crit: "5000 ± 200" } ] },
       { id: "data", sec: "III. 설치", title: "데이터 확인", items: [
         { id: "dt_normal", label: "정상 검체 5회 확인", type: "text", field: "결과 / 메모" },
         { id: "dt_error", label: "에러 발생 시 내용 기입", type: "text", field: "에러 내용", hint: "에러가 없었으면 ‘해당 없음’" } ] },
