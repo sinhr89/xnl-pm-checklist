@@ -2,88 +2,55 @@
 var PM = (function () {
   var MODELS = ["XN-350", "XN-450", "XN-550"];
   // type: check | range | adjust | sens | part | text
+  // choices: 항목별 버튼 (없으면 완료 / 미실시 / 해당 없음), yes: 완료 대신 표시할 말
   var SCHEMA = {
-    id: "XN-L-PM", version: "Rev.3 (2026-10-22)", title: "XN-L Series 예방정비(PM) 체크리스트",
+    id: "XN-L-PM", version: "Rev.3 (2026-10-22)", form: "대리점용 v2 (2026-12-07)", title: "XN-L Series 예방정비(PM) 체크리스트",
     groups: [
       { id: "pre", title: "PM 전", items: [
         { id: "pre_explain", label: "고객에게 PM 내용 설명", type: "check" },
-        { id: "pre_data", label: "사전 데이터 확인 (정상 검체 또는 QC 2회, 평균 기록)", type: "text", field: "평균값 / 메모", hint: "필요하면 HOST 연결 OFF" } ] },
-      { id: "prep", title: "준비", items: [
-        { id: "prep_cover", label: "본체 커버 분리", type: "check" } ] },
-      { id: "fcm", title: "FCM 검출부", items: [
-        { id: "fcm_rinse", label: "플로우셀 세척", type: "check", hint: "Menu › Maintenance › Rinse Instrument › Rinse Flowcell" },
-        { id: "fcm_laser", label: "레이저 전류 확인", type: "range", min: 100, max: 140, unit: "mA", crit: "120 ± 20 mA", hint: "Service › Service/Factory Tools › Test › Laser Power" } ] },
-      { id: "rbc", title: "RBC 검출부", items: [
-        { id: "rbc_aperture", label: "RBC 검출부 아퍼처 세척", type: "check" },
-        { id: "rbc_clog", label: "RBC 검출기 막힘 제거", type: "check", hint: "Rinse Instrument › Remove RBC Detector Clog" } ] },
-      { id: "chamber", title: "챔버 세척 준비", items: [
+        { id: "pre_qc", label: "QC chart 확인", type: "check", yes: "실시", choices: [["Y", "실시", "y"], ["N", "미실시", "n"]] } ] },
+      { id: "chflt", title: "챔버 배수 · 필터 세척", items: [
         { id: "ch_iso", label: "RBC 분리 챔버 배수", type: "check" },
         { id: "ch_react", label: "반응 챔버 배수", type: "check" },
-        { id: "ch_waste", label: "폐기물 챔버 배수", type: "check" } ] },
-      { id: "vacuum", title: "진공라인 (Rev.3 절차)", items: [
-        { id: "vac_line", label: "진공라인 세척 (증류수 → 에탄올)", type: "check", hint: "SV Test › [27] › SV2 › Pump 01 · 튜브는 분리한 채 건조, 재시작 시 재연결" },
-        { id: "vac_trap", label: "공압 트랩(역류 방지) 챔버 세척", type: "check" } ] },
-      { id: "ipu_off", title: "IPU 종료 · 백업", items: [
-        { id: "ipu_exit", label: "IPU 종료 (Windows 모드)", type: "check" },
-        { id: "backup", label: "백업 실행 (D:\\Sysmex\\TOOLS\\Backup.exe)", type: "check" } ] },
-      { id: "filter", title: "필터", items: [
+        { id: "ch_waste", label: "폐기물 챔버 배수", type: "check" },
         { id: "flt_react", label: "반응 챔버 배수 라인 필터 세척 (역방향)", type: "check" },
         { id: "flt_rbc", label: "RBC/HGB 챔버 배수 라인 필터 세척 (역방향)", type: "check" } ] },
-      { id: "waste", title: "폐액챔버 · 핀치밸브 튜브", items: [
-        { id: "wc_rinse", label: "폐액챔버 1 · 2 세척", type: "check" },
-        { id: "wc_trap", label: "트랩 챔버 세척", type: "check" },
-        { id: "pv1", label: "핀치밸브 1 튜브 교체", type: "part", interval: "3년 또는 60,000회" },
-        { id: "pv2", label: "핀치밸브 2 튜브 교체", type: "part", interval: "3년 또는 60,000회" },
-        { id: "pv3", label: "핀치밸브 3 튜브 교체", type: "part", interval: "3년 또는 60,000회" } ] },
-      { id: "pumps", title: "시린지 · 펌프 · 피어서", items: [
-        { id: "sheath", label: "시스 시린지 누설 확인 · 청소 (L-60 윤활)", type: "part", interval: "동작 횟수 기록" },
-        { id: "wbpump", label: "전혈 펌프 누설 확인 · 청소 (실리콘 그리스)", type: "part", interval: "동작 횟수 기록" },
-        { id: "airpump", label: "공기 펌프 교체", type: "part", interval: "2년 또는 30,000회" },
-        { id: "piercer", label: "피어서 교체", type: "part", interval: "필요 시 또는 120,000회" },
-        { id: "rinsecup", label: "린스컵 · 흡입부 트레이 청소", type: "check" },
-        { id: "inside", label: "본체 내부 혈액 잔여물 · 먼지 청소", type: "check" } ] },
-      { id: "sampler", title: "샘플러 (XN-550)", items: [
-        { id: "smp_clean", label: "샘플러 내부 청소", type: "check", models: ["XN-550"] },
-        { id: "smp_lube", label: "구동부 윤활", type: "check", models: ["XN-550"] } ] },
-      { id: "ipu_on", title: "IPU 재시작", items: [
-        { id: "win_finish", label: "Windows 모드 종료 ([Finish])", type: "check" },
-        { id: "ipu_start", label: "IPU 시작 ([Start IPU])", type: "check" },
-        { id: "svc_login", label: "서비스 모드 로그인", type: "check" },
-        { id: "cnt_reset", label: "교체 부품 동작 횟수 리셋", type: "check", hint: "Maintenance › Status Confirmation › Counter (교체한 항목만)" } ] },
       { id: "press", title: "압력 · 진공", items: [
         { id: "p_press", label: "0.06 MPa 압력 확인", type: "range", min: 0.048, max: 0.072, unit: "MPa", crit: "0.048 ~ 0.072" },
         { id: "p_vac", label: "−0.03 MPa 진공 확인", type: "range", min: -0.045, max: -0.024, unit: "MPa", crit: "−0.024 ~ −0.045" } ] },
+      { id: "consum", title: "소모품 사용량 확인", items: [
+        { id: "pv1", label: "핀치밸브 1 튜브 교체", type: "part", interval: "3년 또는 60,000회" },
+        { id: "pv2", label: "핀치밸브 2 튜브 교체", type: "part", interval: "3년 또는 60,000회" },
+        { id: "pv3", label: "핀치밸브 3 튜브 교체", type: "part", interval: "3년 또는 60,000회" },
+        { id: "sheath", label: "시스 시린지 누설 확인 · 청소 (L-60 윤활)", type: "part", interval: "동작 횟수 기록" },
+        { id: "wbpump", label: "전혈 펌프 누설 확인 · 청소 (실리콘 그리스)", type: "part", interval: "동작 횟수 기록" },
+        { id: "airpump", label: "공기 펌프 교체", type: "part", interval: "2년 또는 30,000회" },
+        { id: "piercer", label: "피어서 교체", type: "part", interval: "필요 시 또는 120,000회" } ] },
+      { id: "inclean", title: "장비 내부 세정", items: [
+        { id: "wc_rinse", label: "폐액챔버 1 · 2 세척", type: "check" },
+        { id: "wc_trap", label: "트랩 챔버 세척", type: "check" },
+        { id: "rinsecup", label: "린스컵 · 흡입부 트레이 청소", type: "check" },
+        { id: "routine", label: "정기 청소 (Routine Cleaning)", type: "check" },
+        { id: "inside", label: "본체 내부 혈액 잔여물 · 먼지 청소", type: "check" } ] },
+      { id: "sampler", title: "샘플러 (XN-550)", items: [
+        { id: "smp_clean", label: "샘플러 내부 청소", type: "check", models: ["XN-550"] },
+        { id: "smp_lube", label: "구동부 윤활", type: "check", models: ["XN-550"] },
+        { id: "smp_roller", label: "바코드 롤러 세정", type: "check", models: ["XN-550"] } ] },
+      { id: "rbc", title: "RBC 검출부", items: [
+        { id: "rbc_aperture", label: "RBC 검출부 아퍼처 세척", type: "check" },
+        { id: "rbc_clog", label: "RBC 검출기 막힘 제거", type: "check", hint: "Rinse Instrument › Remove RBC Detector Clog" } ] },
+      { id: "ipu_on", title: "IPU 스타트", items: [
+        { id: "svc_login", label: "서비스 모드 로그인", type: "check" },
+        { id: "cnt_reset", label: "교체 부품 동작 횟수 리셋", type: "check", hint: "Maintenance › Status Confirmation › Counter (교체한 항목만)" } ] },
       { id: "mech", title: "기계 조정", items: [
         { id: "m_piercer", label: "피어서 · 피펫 위치 확인/조정", type: "check" },
         { id: "m_holder", label: "튜브 홀더 위치 확인/조정", type: "check", models: ["XN-450"] },
-        { id: "m_sampler", label: "샘플러(핸드) 위치 확인/조정", type: "check", models: ["XN-550"] },
-        { id: "routine", label: "정기 청소 (Routine Cleaning)", type: "check" } ] },
-      { id: "elec", title: "전기 조정", items: [
+        { id: "m_sampler", label: "샘플러(핸드) 위치 확인/조정", type: "check", models: ["XN-550"] } ] },
+      { id: "elec", title: "감도 조정", items: [
         { id: "e_clog", label: "RBC Clog 레벨", type: "adjust", min: 99, max: 101, unit: "", crit: "100 ± 1" },
         { id: "e_hgb", label: "HGB 블랭크 (전원 ON 후 약 10분)", type: "adjust", min: 4800, max: 5200, unit: "", crit: "5000 ± 200" },
         { id: "e_asb", label: "흡입 센서 Blank", type: "adjust", min: 4800, max: 5200, unit: "", crit: "5000 ± 200" },
         { id: "e_assb", label: "흡입 센서 Sample−Blank", type: "adjust", min: 12500, max: 13500, unit: "", crit: "13000 ± 500" } ] },
-      { id: "sens", title: "감도 (XN CAL)", items: [
-        { id: "cal_lot", label: "XN CAL Lot No.", type: "text", field: "Lot No." },
-        { id: "s_wdfx", label: "WDF-X", type: "sens", tol: 3, unit: "ch" },
-        { id: "s_wdfy", label: "WDF-Y", type: "sens", tol: 3, unit: "ch" },
-        { id: "s_wdfz", label: "WDF-Z", type: "sens", tol: 2.5, unit: "ch" },
-        { id: "s_retx", label: "RET-RBC-X", type: "sens", tol: 1, unit: "ch", opt: "RET" },
-        { id: "s_rety", label: "RET-RBC-Y", type: "sens", tol: 3, unit: "ch", opt: "RET" },
-        { id: "s_retz", label: "RET-RBC-Z", type: "sens", tol: 2, unit: "ch", opt: "RET" },
-        { id: "s_mcv", label: "MCV", type: "sens", tol: 1, unit: "fL" },
-        { id: "s_mpv", label: "MPV", type: "sens", tol: 0.3, unit: "fL" },
-        { id: "s_hgb", label: "HGB", type: "sens", tol: 0.2, unit: "g/dL" } ] },
-      { id: "cal", title: "데이터 확인 · 보정 (보정값 기록)", items: [
-        { id: "c_wbc", label: "WBC", type: "text", field: "보정값" },
-        { id: "c_wbcd", label: "WBC-D", type: "text", field: "보정값" },
-        { id: "c_rbc", label: "RBC", type: "text", field: "보정값" },
-        { id: "c_hgb", label: "HGB", type: "text", field: "보정값" },
-        { id: "c_hct", label: "HCT", type: "text", field: "보정값" },
-        { id: "c_plti", label: "PLT-I", type: "text", field: "보정값" },
-        { id: "c_ret", label: "RET", type: "text", field: "보정값", opt: "RET" },
-        { id: "c_rbco", label: "RBC-O", type: "text", field: "보정값", opt: "RET" },
-        { id: "c_plto", label: "PLT-O", type: "text", field: "보정값", opt: "RET" } ] },
       { id: "ext", title: "외관 · IPU", items: [
         { id: "x_cover", label: "본체 커버 청소", type: "check" },
         { id: "x_fan", label: "후면 팬 필터 청소", type: "check" },
@@ -91,11 +58,10 @@ var PM = (function () {
         { id: "x_ver", label: "프로그램 버전 확인", type: "text", field: "버전" } ] },
       { id: "after", title: "PM 후 · 작동 확인", items: [
         { id: "a_cover", label: "본체 커버 장착", type: "check" },
-        { id: "a_data", label: "사후 데이터 확인 (사전 데이터와 비교)", type: "text", field: "평균값 / 비교 메모" },
+        { id: "a_data", label: "샘플 및 QC 테스트", type: "text", field: "결과 / 메모" },
         { id: "a_id", label: "ID 판독 테스트", type: "check" },
         { id: "a_host", label: "호스트 통신 테스트", type: "check" },
         { id: "a_clock", label: "IPU 시계 설정", type: "check" },
-        { id: "a_final", label: "최종 작동 확인 (IPU · 본체 정상 모드)", type: "check" },
         { id: "a_drain", label: "배수 튜브 고정 확인 (배수구 · 폐액통)", type: "check" } ] }
     ]
   };
@@ -133,7 +99,7 @@ var PM = (function () {
     }
     if (item.type === "part") return { state: "ok", value: "실시" + (r.c ? " · 동작 횟수 " + r.c : ""), note: item.interval };
     if (item.type === "text") return { state: "ok", value: r.t || "실시", note: "" };
-    return { state: "ok", value: "완료", note: r.t || "" };
+    return { state: "ok", value: item.yes || "완료", note: r.t || "" };
   }
 
   function summary(data) {
@@ -189,7 +155,7 @@ var PM = (function () {
     var no = "PM-" + (sub.hash ? sub.hash.slice(0, 8).toUpperCase() : "미발행");
     var o = '<div class="rp">';
     /* header */
-    o += '<div class="rp-top"><div><div class="rp-eyebrow">SYSMEX KOREA · PREVENTIVE MAINTENANCE REPORT</div><h1>XN-L Series 예방정비 점검 보고서</h1><div class="rp-sub">PM Standard Procedure ' + esc(SCHEMA.version) + "</div></div>";
+    o += '<div class="rp-top"><div><div class="rp-eyebrow">SYSMEX KOREA · PREVENTIVE MAINTENANCE REPORT</div><h1>XN-L Series 예방정비 점검 보고서</h1><div class="rp-sub">PM Standard Procedure ' + esc(SCHEMA.version) + " · " + esc(SCHEMA.form) + "</div></div>";
     o += '<div class="rp-doc"><div><span>보고서 번호</span><b>' + esc(no) + "</b></div><div><span>작업일</span><b>" + esc(h.date) + "</b></div>";
     if (approval && approval.status) {
       var lbl = approval.status === "approved" ? "승인" : approval.status === "rejected" ? "반려" : "검토 대기";
@@ -223,7 +189,7 @@ var PM = (function () {
           return;
         }
         var rec = j.state === "ok" ? (it.type === "part" ? (r.c ? "동작 횟수 " + esc(r.c) : "") + (it.interval ? ' <span class="m">주기 ' + esc(it.interval) + "</span>" : "") : it.type === "text" ? esc(r.t || "") : esc(r.t || "")) : esc(j.note || "");
-        nrow += rec ? 1.6 : 1; rows += "<tr><td>" + esc(it.label) + (rec ? '<div class="rec">' + rec + "</div>" : "") + '</td><td class="c">' + tag(j.state) + "</td></tr>";
+        nrow += rec ? 1.6 : 1; rows += "<tr><td>" + esc(it.label) + (rec ? '<div class="rec">' + rec + "</div>" : "") + '</td><td class="c">' + tag(j.state, j.state === "ok" && it.yes ? it.yes : null) + "</td></tr>";
       });
       if (rows) blocks.push({ n: nrow + 1.4, html: '<table class="rp-t rp-mini"><colgroup><col><col style="width:78px"></colgroup><thead><tr><th colspan="2">' + esc(g.title) + "</th></tr></thead><tbody>" + rows + "</tbody></table>" });
     });

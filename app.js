@@ -2,10 +2,10 @@
 (function(){
   var S=PM.SCHEMA, KEY="xnl-pm-app-v1", $=function(id){return document.getElementById(id)};
   var data=blank();
-  function blank(){return {schema:S.id+" "+S.version,header:{facility:"",model:"",sn:"",date:"",dealer:"",engineer:"",ret:false},items:{},remarks:"",createdAt:""}}
+  function blank(){return {schema:S.id+" "+S.version+" "+S.form,header:{facility:"",model:"",sn:"",date:"",dealer:"",engineer:"",ret:false},items:{},remarks:"",createdAt:""}}
   function load(){try{var t=localStorage.getItem(KEY);if(t){var d=JSON.parse(t);if(d&&d.items)data=d;}}catch(e){}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-  $("ver").textContent="기준: PM Standard Procedure "+S.version;
+  $("ver").textContent="기준: PM Standard Procedure "+S.version+" · "+S.form;
   PM.MODELS.forEach(function(m){var o=document.createElement("option");o.value=m;o.textContent=m;$("h_model").appendChild(o)});
 
   function rec(id){return data.items[id]||(data.items[id]={})}
@@ -30,7 +30,7 @@
         if(hn.length){var hd=document.createElement("div");hd.className="hint";hd.textContent=hn.join(" · ");left.appendChild(hd)}
         row.appendChild(left);
         var seg=document.createElement("div");seg.className="seg";seg.setAttribute("role","group");seg.setAttribute("aria-label",it.label+" 상태");
-        [["Y","완료","y"],["N","미실시","n"],["NA","해당 없음","na"]].forEach(function(b){
+        (it.choices||[["Y","완료","y"],["N","미실시","n"],["NA","해당 없음","na"]]).forEach(function(b){
           var bt=document.createElement("button");bt.type="button";bt.textContent=b[1];bt.className=b[2];bt.dataset.v=b[0];
           bt.addEventListener("click",function(){var r=rec(it.id);r.s=(r.s===b[0]?undefined:b[0]);changed(it);paint(it)});seg.appendChild(bt)});
         row.appendChild(seg);
