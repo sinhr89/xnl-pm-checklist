@@ -2,10 +2,10 @@
 (function(){
   var S=PM.SCHEMA, KEY="xnl-inst-app-v1", $=function(id){return document.getElementById(id)};
   var data=blank();
-  function blank(){return {schema:S.id+" "+S.version,header:{facility:"",model:"",sn:"",date:"",dealer:"",engineer:"",result:"",ret:false},items:{},remarks:"",createdAt:""}}
+  function blank(){return {schema:S.id+" "+S.version+" "+S.form,header:{facility:"",model:"",sn:"",date:"",dealer:"",engineer:"",result:"",ret:false},items:{},remarks:"",createdAt:""}}
   function load(){try{var t=localStorage.getItem(KEY);if(t){var d=JSON.parse(t);if(d&&d.items)data=d;}}catch(e){}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-  $("ver").textContent="기준: Sysmex XN-L Series Installation Checklist "+S.version;
+  $("ver").textContent="기준: Sysmex XN-L Series Installation Checklist "+S.version+" · "+S.form;
   PM.MODELS.forEach(function(m){var o=document.createElement("option");o.value=m;o.textContent=m;$("h_model").appendChild(o)});
 
   function rec(id){return data.items[id]||(data.items[id]={})}

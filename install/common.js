@@ -3,12 +3,13 @@ var PM = (function () {
   var MODELS = ["XN-350", "XN-450", "XN-550"];
   // type: check | range | adjust | sens | part | text
   var SCHEMA = {
-    id: "XN-L-INST", version: "Rev.0 (2021-01-25)", title: "XN-L Series 설치 체크리스트",
+    id: "XN-L-INST", version: "Rev.0 (2021-01-25)", form: "대리점용 v2 (2026-12-07)", title: "XN-L Series 설치 체크리스트",
     groups: [
       { id: "env", sec: "I. 설치 환경", title: "장소 · 공간 · 전원", items: [
         { id: "env_place", label: "설치 장소 환경이 적절함", type: "check", hint: "온도 · 습도 · 바람 · 먼지 · 진동 · 누수 · 직사광선 · 소음 · 조명" },
         { id: "env_space", label: "설치 공간이 충분함", type: "check" },
         { id: "env_floor", label: "설치 바닥(테이블) 강도가 충분함", type: "check" },
+        { id: "fn_level", label: "장비가 테이블 위에 수평으로 놓임", type: "check" },
         { id: "env_power", label: "전원(용량 · 콘센트 수)과 접지가 적절함", type: "check" } ] },
       { id: "unpack", sec: "II. 개봉", title: "내용물 · 포장재", items: [
         { id: "up_contents", label: "본체 · 부속품 · 소모품 · 옵션이 모두 들어 있음", type: "check", hint: "포장 내용물 목록과 대조" },
@@ -27,22 +28,22 @@ var PM = (function () {
         { id: "pe_monitor", label: "터치 패널 모니터 연결", type: "check", models: ["XN-550"] } ] },
       { id: "soft", sec: "III. 설치", title: "소프트웨어 설정", items: [
         { id: "sw_config", label: "IPU 시작 시 System Configuration으로 시스템 구성 설정", type: "check" },
-        { id: "sw_shell", label: "SysmexCustomShell · 시스템 로캘 · 키보드 설정", type: "check" },
         { id: "sw_mcafee", label: "McAfee Embedded 설정", type: "check" },
-        { id: "sw_gp", label: "GP 프린터 설정", type: "check", hint: "GP 프린터를 쓰지 않으면 ‘해당 없음’" },
-        { id: "sw_touch", label: "터치 패널 설정", type: "check" } ] },
+        { id: "sw_gp", label: "GP 프린터 설정", type: "check", hint: "GP 프린터를 쓰지 않으면 ‘해당 없음’" } ] },
       { id: "op", sec: "III. 설치", title: "작동 확인", items: [
         { id: "op_power", label: "전원을 켰을 때 장비가 정상 동작함", type: "check" },
         { id: "op_prime", label: "프라이밍 후 장비 내부에 시약이 누설 없이 채워짐", type: "check" },
-        { id: "op_blank", label: "자동 세정(Auto Rinse) 블랭크 값이 기준 이하", type: "text", field: "블랭크 값 / 메모" },
-        { id: "op_adjust", label: "모든 조정 항목에 문제가 없음을 확인", type: "check" },
-        { id: "op_optic", label: "광축 확인/조정 후 지그를 제거하고 원래 배선을 연결", type: "check", hint: "광축 확인/조정을 하지 않았으면 ‘해당 없음’" } ] },
+        { id: "op_press", label: "0.06 MPa 압력 확인", type: "range", min: 0.048, max: 0.072, unit: "MPa", crit: "0.048 ~ 0.072" },
+        { id: "op_vac", label: "−0.03 MPa 진공 확인", type: "range", min: -0.045, max: -0.024, unit: "MPa", crit: "−0.024 ~ −0.045" },
+        { id: "op_hgb", label: "HGB 블랭크 (전원 ON 후 약 10분)", type: "adjust", min: 4800, max: 5200, unit: "", crit: "5000 ± 200" },
+        { id: "op_asb", label: "흡입 센서(ASP Sensor) Blank", type: "adjust", min: 4800, max: 5200, unit: "", crit: "5000 ± 200" },
+        { id: "op_assb", label: "흡입 센서(ASP Sensor) Sample−Blank", type: "adjust", min: 12500, max: 13500, unit: "", crit: "13000 ± 500" } ] },
       { id: "data", sec: "III. 설치", title: "데이터 확인", items: [
-        { id: "dt_check", label: "각 분석값 데이터 확인 (분석 데이터 첨부)", type: "text", field: "확인 내용 / 첨부 파일명" } ] },
+        { id: "dt_normal", label: "정상 검체 5회 확인", type: "text", field: "결과 / 메모" },
+        { id: "dt_error", label: "에러 발생 시 내용 기입", type: "text", field: "에러 내용", hint: "에러가 없었으면 ‘해당 없음’" } ] },
       { id: "final", sec: "IV. 최종 확인", title: "외관 · 정리", items: [
         { id: "fn_clean", label: "장비에 먼지 · 오염이 없음", type: "check" },
-        { id: "fn_tube", label: "튜브 · 케이블 정리, 배수 튜브가 빠지지 않게 고정", type: "check" },
-        { id: "fn_level", label: "장비가 테이블 위에 수평으로 놓임", type: "check" } ] }
+        { id: "fn_tube", label: "튜브 · 케이블 정리, 배수 튜브가 빠지지 않게 고정", type: "check" } ] }
     ]
   };
 
@@ -135,7 +136,7 @@ var PM = (function () {
     var no = "INST-" + (sub.hash ? sub.hash.slice(0, 8).toUpperCase() : "미발행");
     var o = '<div class="rp">';
     /* header */
-    o += '<div class="rp-top"><div><div class="rp-eyebrow">SYSMEX KOREA · INSTALLATION REPORT</div><h1>XN-L Series 설치 확인 보고서</h1><div class="rp-sub">Installation Checklist ' + esc(SCHEMA.version) + "</div></div>";
+    o += '<div class="rp-top"><div><div class="rp-eyebrow">SYSMEX KOREA · INSTALLATION REPORT</div><h1>XN-L Series 설치 확인 보고서</h1><div class="rp-sub">Installation Checklist ' + esc(SCHEMA.version) + " · " + esc(SCHEMA.form) + "</div></div>";
     o += '<div class="rp-doc"><div><span>보고서 번호</span><b>' + esc(no) + "</b></div><div><span>설치일</span><b>" + esc(h.date) + "</b></div>";
     if (approval && approval.status) {
       var lbl = approval.status === "approved" ? "승인" : approval.status === "rejected" ? "반려" : "검토 대기";
