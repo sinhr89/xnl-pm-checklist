@@ -24,8 +24,7 @@ var PM = (function () {
         { id: "cn_stain", label: "염색제(Fluorocell WDF)를 지정 홀더에 장착", type: "check", hint: "RET 옵션이면 Fluorocell RET 포함" },
         { id: "cn_power", label: "본체에 전원 케이블 연결", type: "check" } ] },
       { id: "periph", sec: "III. 설치", title: "주변기기 연결", items: [
-        { id: "pe_input", label: "키보드 · 마우스 · 휴대용 바코드 리더기 연결", type: "check" },
-        { id: "pe_monitor", label: "터치 패널 모니터 연결", type: "check", models: ["XN-550"] } ] },
+        { id: "pe_input", label: "키보드 · 마우스 · 휴대용 바코드 리더기 연결", type: "check" } ] },
       { id: "soft", sec: "III. 설치", title: "소프트웨어 설정", items: [
         { id: "sw_config", label: "IPU 시작 시 System Configuration으로 시스템 구성 설정", type: "check" },
         { id: "sw_mcafee", label: "McAfee Embedded 설정", type: "check" },
