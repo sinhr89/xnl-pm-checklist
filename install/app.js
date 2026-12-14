@@ -142,7 +142,8 @@
   }
   function sendMail(force){
     if(!check(force,sendMail))return;
-    var sub=snapshot(),h=sub.header,toList=String(CFG.MAIL_TO||"").split(",").map(function(x){return x.trim()}).filter(Boolean),to=toList.join("; ");
+    var sub=snapshot();if(window.XNL)XNL.send("INST",sub,PM);
+    var h=sub.header,toList=String(CFG.MAIL_TO||"").split(",").map(function(x){return x.trim()}).filter(Boolean),to=toList.join("; ");
     var subj="[설치 완료] "+h.facility+" · "+h.model+" "+h.sn+" · "+h.date,body=mailBody(sub,2),E=PM.esc;
     busy("메일에 첨부할 보고서 PDF를 만드는 중입니다…");
     makePdf(sub).then(function(file){

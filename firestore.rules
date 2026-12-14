@@ -1,0 +1,50 @@
+rules_version = '2';
+// XN-L 대리점 교육 평가 · Firestore 보안 규칙
+// - 대리점(로그인 없음): 체크리스트 제출을 "새로 저장"만 할 수 있고, 아무것도 읽거나 고칠 수 없음
+// - Sysmex 평가자: admins/{UID} 문서가 있는 로그인 계정만 읽기 · 평가 저장 가능
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    function validSubmission(d) {
+      return d.keys().hasOnly(['type', 'form', 'dealer', 'engineer', 'facility', 'model', 'ret', 'date',
+                               'result', 'createdAt', 'hash', 'summary', 'score', 'issues', 'raw'])
+        && d.keys().hasAll(['type', 'dealer', 'engineer', 'score'])
+        && d.type in ['PM', 'INST']
+        && str(d.dealer, 100) && d.dealer.size() > 0
+        && str(d.engineer, 60) && d.engineer.size() > 0
+        && (!('facility' in d) || str(d.facility, 200))
+        && (!('model' in d) || str(d.model, 20))
+        && (!('form' in d) || str(d.form, 120))
+        && (!('date' in d) || str(d.date, 20))
+        && (!('result' in d) || str(d.result, 40))
+        && (!('createdAt' in d) || str(d.createdAt, 20))
+        && (!('hash' in d) || str(d.hash, 64))
+        && (!('ret' in d) || d.ret is bool)
+        && (!('summary' in d) || d.summary is map)
+        && (!('issues' in d) || (d.issues is list && d.issues.size() <= 60))
+        && (!('raw' in d) || str(d.raw, 60000))
+        && d.score is map && d.score.total is number
+        && d.score.total >= 0 && d.score.total <= 100
+        && d.score.items is list && d.score.items.size() <= 10;
+    }
+
+    match /submissions/{id} {
+      allow create: if validSubmission(request.resource.data);
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+    match /reviews/{id}  { allow read, write: if isAdmin(); }
+    match /exams/{id}    { allow read, write: if isAdmin(); }
+    match /settings/{id} { allow read, write: if isAdmin(); }
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;   // 평가자 추가는 Firebase 콘솔에서만
+    }
+  }
+}

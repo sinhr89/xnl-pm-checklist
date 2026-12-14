@@ -20,3 +20,9 @@ XN-L PM 체크리스트 웹앱 · 배포 안내
  두 앱 위쪽의 버튼으로 서로 이동할 수 있습니다.
  메일 받는 사람은 PM과 같은 config.js를 함께 씁니다.
  install/ : index.html / app.js / common.js(설치 항목·보고서) / sw.js / manifest.webmanifest / icons/
+
+대리점 교육 평가 (admin/ 폴더 · Sysmex 내부용)
+ 주소: https://sinhr89.github.io/xnl-pm-checklist/admin/
+ 체크리스트를 보내면 자동 채점된 점수가 Firebase에 저장되고, 평가 페이지에서 엔지니어별로 모입니다.
+ 설정 순서: admin/SETUP.md · 보안 규칙: firestore.rules · 설정값: firebase-config.js
+ 자동 채점 기준: submit.js (평가 기준 시트와 같은 배점·감점)

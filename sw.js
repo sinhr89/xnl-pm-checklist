@@ -1,6 +1,6 @@
-/* XN-L PM 체크리스트 · 오프라인 캐시 (버전 20261207c) */
-var CACHE="xnl-pm-20261207c";
-var FILES=["./", "index.html", "app.js", "common.js", "config.js", "vendor/html2pdf.bundle.min.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
+/* XN-L PM 체크리스트 · 오프라인 캐시 (버전 20261214a) */
+var CACHE="xnl-pm-20261214a";
+var FILES=["./", "index.html", "app.js", "common.js", "config.js", "firebase-config.js", "submit.js", "vendor/html2pdf.bundle.min.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:"reload"})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE&&k.indexOf("xnl-pm-")===0}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>XN-L 대리점 교육 평가 (Sysmex)</title>
+<link rel="icon" href="../icons/favicon-32.png">
+<style>
+:root{--blue:#005BAC;--blue2:#3A7CC4;--navy:#163E6E;--bg:#F4F6FA;--card:#fff;--line:#E4E9F0;--line2:#EEF2F6;--text:#26313D;--muted:#6E7A88;
+--ok:#2E7D55;--okbg:#E7F5EE;--bad:#C94A47;--badbg:#FCEFEE;--warn:#9A6400;--warnbg:#FFF5E3;--tint:#EDF3FA;--na:#EEF1F5;
+--shadow:0 1px 2px rgba(22,45,80,.04),0 8px 24px rgba(22,45,80,.05);
+--font:'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}body{background:var(--bg);color:var(--text);font:14.5px/1.55 var(--font);-webkit-font-smoothing:antialiased;padding:0 16px 60px}
+.wrap{max-width:1120px;margin:0 auto}
+header.top{margin:20px 0 14px;padding:20px 24px;border-radius:20px;background:linear-gradient(135deg,#E9F1FB 0%,#F7FAFE 70%);border:1px solid #DDE8F5;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.eyebrow{font-size:11.5px;font-weight:700;color:var(--blue);letter-spacing:.1em}h1{margin:4px 0 2px;font-size:22px;color:var(--navy)}
+.sub{font-size:12.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.btn{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:11px;padding:9px 15px;cursor:pointer;background:var(--tint);color:var(--blue)}
+.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:#fff;border:1px solid #C9D9EC}.btn.sm{padding:5px 10px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;font-size:14px;color:var(--text);background:#FAFBFD;border:1px solid #DCE3EB;border-radius:10px;padding:8px 10px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue2);background:#fff;box-shadow:0 0 0 3px rgba(58,124,196,.15)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin:4px 0 0}.tabs button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+th{background:#F2F6FB;color:#4A5868;font-weight:600;text-align:left;padding:8px 10px;font-size:12px;border-bottom:1px solid var(--line);position:sticky;top:0}
+td{padding:7px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+.tbl{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-bad{background:var(--badbg);color:var(--bad)}.t-wait{background:var(--na);color:var(--muted)}.t-warn{background:var(--warnbg);color:var(--warn)}
+.link{color:var(--blue);font-weight:700;cursor:pointer;background:none;border:0;font:inherit;padding:0;text-decoration:underline;text-underline-offset:2px}
+.score-in{width:64px;text-align:center}
+.muted{color:var(--muted);font-size:12.5px}
+.notice{border-radius:12px;padding:10px 14px;font-size:13.5px;margin:10px 0}.notice.warn{background:var(--warnbg);color:#6B4500}.notice.ok{background:#F1F8F4;color:#1F5A3C}
+dialog{border:0;border-radius:18px;padding:0;max-width:760px;width:calc(100vw - 24px);box-shadow:0 20px 60px rgba(22,45,80,.25)}
+dialog::backdrop{background:rgba(22,45,80,.35)}
+.dlg{padding:20px 22px}.dlg h2{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.kv div{background:#F5F7FA;border-radius:10px;padding:6px 10px}.kv span{display:block;font-size:11px;color:var(--muted)}.kv b{font-size:13.5px;overflow-wrap:anywhere}
+ul.iss{margin:6px 0 0 18px;padding:0;font-size:13px;max-height:160px;overflow:auto}
+.why{font-size:11.5px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.login{max-width:380px;margin:60px auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><div class="eyebrow">SYSMEX KOREA · FSS · 내부용</div><h1>XN-L 대리점 교육 평가</h1>
+  <div class="sub">대리점이 보낸 PM · 설치 체크리스트가 자동으로 모입니다. 필기시험 점수만 넣으면 판정이 나옵니다.</div></div>
+  <div class="row" id="topBar" hidden>
+    <label class="f">합격 기준 (영역별)<input id="pass" type="number" min="0" max="100" style="width:90px"></label>
+    <button class="btn ghost" id="bReload" type="button">새로고침</button>
+    <button class="btn ghost" id="bOut" type="button">로그아웃</button>
+  </div>
+</header>
+
+<section class="card login" id="loginCard">
+  <h2 style="margin:0 0 10px;font-size:17px;color:var(--navy)">평가자 로그인</h2>
+  <form id="loginForm" style="display:flex;flex-direction:column;gap:10px">
+    <label class="f">이메일<input id="email" type="email" autocomplete="username" required></label>
+    <label class="f">비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>
+    <button class="btn pri" type="submit">로그인</button>
+  </form>
+  <div id="loginMsg"></div>
+</section>
+
+<main id="app" hidden>
+  <div class="row" style="justify-content:space-between">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="sum">엔지니어별 판정</button>
+      <button role="tab" aria-selected="false" data-tab="subs">제출 내역</button>
+    </div>
+    <div class="row"><input id="q" placeholder="대리점 · 엔지니어 · 병원 검색" style="width:240px"></div>
+  </div>
+  <div id="msg"></div>
+
+  <section class="card" id="tabSum">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <div class="muted">PM · 설치 점수는 가장 최근 제출 건(제외하지 않은 것) 기준입니다. 점수를 누르면 항목별 점수를 보고 고칠 수 있습니다.</div>
+      <div class="row"><button class="btn ghost sm" id="bCopy" type="button">표 복사 (엑셀 붙여넣기)</button><button class="btn ghost sm" id="bCsv" type="button">CSV 저장</button></div>
+    </div>
+    <div class="tbl"><table><thead><tr><th>엔지니어</th><th>대리점</th><th class="n">필기시험</th><th class="n">PM</th><th class="n">설치</th><th class="n">판정</th><th class="n">제출</th></tr></thead><tbody id="sumBody"></tbody></table></div>
+    <form id="addForm" class="row" style="margin-top:14px">
+      <span class="muted" style="width:100%">아직 체크리스트를 제출하지 않은 엔지니어의 필기시험 점수를 먼저 넣을 때</span>
+      <label class="f">엔지니어<input id="aEng" required></label>
+      <label class="f">대리점<input id="aDealer" required></label>
+      <label class="f">필기시험 점수<input id="aExam" type="number" min="0" max="100" style="width:100px" required></label>
+      <button class="btn" type="submit">추가</button>
+    </form>
+  </section>
+
+  <section class="card" id="tabSubs" hidden>
+    <div class="tbl"><table><thead><tr><th>제출</th><th>구분</th><th>대리점</th><th>엔지니어</th><th>병원</th><th>모델</th><th>작업일</th><th class="n">점수</th><th class="n">상태</th></tr></thead><tbody id="subBody"></tbody></table></div>
+  </section>
+</main>
+</div>
+
+<dialog id="dlg"><form method="dialog" class="dlg" id="dlgForm"></form></dialog>
+
+<script src="../firebase-config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, getDoc, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
+const keyOf = (dealer, eng) => norm(dealer) + "|" + norm(eng);
+const idOf = (k) => encodeURIComponent(k).replace(/\./g, "%2E");
+const TYPE = { PM: "PM", INST: "설치" };
+const msg = (kind, html) => { $("msg").innerHTML = html ? `<div class="notice ${kind}">${html}</div>` : ""; };
+
+const CFG = window.FB_CONFIG || {};
+if (!CFG.apiKey || !CFG.projectId) {
+  $("loginCard").innerHTML = '<div class="notice warn"><b>Firebase 설정이 비어 있습니다.</b> 저장소의 firebase-config.js에 프로젝트 설정값을 넣어 주세요.</div>';
+  throw new Error("no config");
+}
+const app = initializeApp(CFG), auth = getAuth(app), db = getFirestore(app);
+
+let S = { subs: [], reviews: {}, exams: {}, pass: 80, user: null };
+
+/* ---------- 로그인 ---------- */
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("loginMsg").innerHTML = "";
+  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pw").value); }
+  catch (err) { $("loginMsg").innerHTML = '<div class="notice warn">로그인하지 못했습니다. 이메일과 비밀번호를 확인해 주세요.</div>'; }
+});
+$("bOut").onclick = () => signOut(auth);
+onAuthStateChanged(auth, async (u) => {
+  S.user = u;
+  $("loginCard").hidden = !!u; $("app").hidden = !u; $("topBar").hidden = !u;
+  if (!u) return;
+  const ok = await getDoc(doc(db, "admins", u.uid)).then((d) => d.exists()).catch(() => false);
+  if (!ok) { $("app").hidden = true; $("loginCard").hidden = false; $("loginCard").innerHTML = `<div class="notice warn"><b>평가 권한이 없는 계정입니다.</b><br>관리자에게 이 계정의 UID를 admins에 등록해 달라고 요청하세요.<br><span class="muted">UID: ${esc(u.uid)}</span></div><button class="btn ghost" onclick="location.reload()">다시 시도</button>`; return; }
+  load();
+});
+
+/* ---------- 데이터 ---------- */
+async function load() {
+  msg("ok", "불러오는 중…");
+  try {
+    const [subs, revs, exams, set] = await Promise.all([
+      getDocs(collection(db, "submissions")), getDocs(collection(db, "reviews")),
+      getDocs(collection(db, "exams")), getDoc(doc(db, "settings", "main"))]);
+    S.subs = subs.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    S.reviews = {}; revs.forEach((d) => (S.reviews[d.id] = d.data()));
+    S.exams = {}; exams.forEach((d) => (S.exams[d.id] = d.data()));
+    S.pass = set.exists() && typeof set.data().pass === "number" ? set.data().pass : 80;
+    $("pass").value = S.pass; msg("", ""); render();
+  } catch (err) { msg("warn", "데이터를 불러오지 못했습니다: " + esc(err.message || err)); }
+}
+$("bReload").onclick = load;
+$("pass").addEventListener("change", async () => {
+  const v = Number($("pass").value); if (!(v >= 0 && v <= 100)) return;
+  S.pass = v; render();
+  await setDoc(doc(db, "settings", "main"), { pass: v, by: S.user.email, at: serverTimestamp() }, { merge: true }).catch((e) => msg("warn", "합격 기준을 저장하지 못했습니다: " + esc(e.message)));
+});
+
+/* ---------- 점수 ---------- */
+function items(sub) {
+  const rv = (S.reviews[sub.id] || {}).items || {};
+  return ((sub.score || {}).items || []).map((it) => ({ ...it, final: typeof rv[it.n] === "number" ? rv[it.n] : it.score, changed: typeof rv[it.n] === "number" && rv[it.n] !== it.score }));
+}
+const total = (sub) => items(sub).reduce((a, b) => a + b.final, 0);
+const excluded = (sub) => !!(S.reviews[sub.id] || {}).excluded;
+const reviewed = (sub) => !!(S.reviews[sub.id] || {}).at;
+
+function people() {
+  const P = new Map();
+  const get = (dealer, eng) => {
+    const k = keyOf(dealer, eng);
+    if (!P.has(k)) P.set(k, { k, dealer, eng, PM: null, INST: null, n: 0, exam: null });
+    return P.get(k);
+  };
+  S.subs.forEach((s) => { const p = get(s.dealer, s.engineer); p.n++; if (!excluded(s) && !p[s.type]) p[s.type] = s; });
+  Object.entries(S.exams).forEach(([id, e]) => { const p = get(e.dealer, e.engineer); p.exam = typeof e.score === "number" ? e.score : null; });
+  return [...P.values()].sort((a, b) => a.dealer.localeCompare(b.dealer, "ko") || a.eng.localeCompare(b.eng, "ko"));
+}
+function verdict(p) {
+  const v = [p.exam, p.PM ? total(p.PM) : null, p.INST ? total(p.INST) : null];
+  if (v.some((x) => x === null)) return ["평가 중", "t-wait"];
+  return Math.min(...v) >= S.pass ? ["인증", "t-ok"] : ["재교육", "t-bad"];
+}
+const cell = (x) => (x === null ? '<span class="muted">—</span>' : `<span class="tag ${x >= S.pass ? "t-ok" : "t-bad"}">${x}</span>`);
+
+/* ---------- 화면 ---------- */
+function match(...xs) { const q = norm($("q").value); return !q || xs.some((x) => norm(x).includes(q)); }
+function render() {
+  const ps = people().filter((p) => match(p.dealer, p.eng, p.PM && p.PM.facility, p.INST && p.INST.facility));
+  $("sumBody").innerHTML = ps.map((p) => {
+    const [vt, vc] = verdict(p);
+    const sc = (s) => (s ? `<button class="link" data-open="${esc(s.id)}">${total(s)}</button>${reviewed(s) ? "" : ' <span class="tag t-warn" title="평가자가 아직 확인하지 않음">미확인</span>'}` : '<span class="muted">—</span>');
+    return `<tr><td>${esc(p.eng)}</td><td>${esc(p.dealer)}</td>
+      <td class="n"><input class="score-in" type="number" min="0" max="100" data-exam="${esc(p.k)}" data-dealer="${esc(p.dealer)}" data-eng="${esc(p.eng)}" value="${p.exam ?? ""}"></td>
+      <td class="n">${sc(p.PM)}</td><td class="n">${sc(p.INST)}</td><td class="n"><span class="tag ${vc}">${vt}</span></td><td class="n">${p.n}</td></tr>`;
+  }).join("") || '<tr><td colspan="7" class="muted" style="padding:16px">아직 제출된 체크리스트가 없습니다.</td></tr>';
+  const ss = S.subs.filter((s) => match(s.dealer, s.engineer, s.facility));
+  $("subBody").innerHTML = ss.map((s) => `<tr><td>${esc(s.createdAt)}</td><td>${TYPE[s.type] || esc(s.type)}</td><td>${esc(s.dealer)}</td><td>${esc(s.engineer)}</td><td>${esc(s.facility)}</td><td>${esc(s.model)}</td><td>${esc(s.date)}</td>
+    <td class="n"><button class="link" data-open="${esc(s.id)}">${total(s)}</button></td>
+    <td class="n">${excluded(s) ? '<span class="tag t-wait">제외</span>' : reviewed(s) ? '<span class="tag t-ok">확인</span>' : '<span class="tag t-warn">미확인</span>'}</td></tr>`).join("")
+    || '<tr><td colspan="9" class="muted" style="padding:16px">제출 내역이 없습니다.</td></tr>';
+}
+$("q").addEventListener("input", render);
+document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  $("tabSum").hidden = b.dataset.tab !== "sum"; $("tabSubs").hidden = b.dataset.tab !== "subs";
+}));
+document.addEventListener("click", (e) => { const id = e.target.closest("[data-open]")?.dataset.open; if (id) openSub(id); });
+
+/* 필기시험 점수 저장 */
+async function saveExam(k, dealer, eng, v) {
+  const data = { dealer, engineer: eng, score: v, by: S.user.email, at: serverTimestamp() };
+  await setDoc(doc(db, "exams", idOf(k)), data); S.exams[idOf(k)] = { ...data, at: new Date() }; render();
+}
+document.addEventListener("change", async (e) => {
+  const t = e.target; if (!t.dataset || t.dataset.exam === undefined) return;
+  const v = t.value === "" ? null : Number(t.value);
+  if (v !== null && !(v >= 0 && v <= 100)) { t.value = ""; return; }
+  try { await saveExam(t.dataset.exam, t.dataset.dealer, t.dataset.eng, v); } catch (err) { msg("warn", "필기시험 점수를 저장하지 못했습니다: " + esc(err.message)); }
+});
+$("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const eng = $("aEng").value.trim(), dealer = $("aDealer").value.trim(), v = Number($("aExam").value);
+  if (!eng || !dealer || !(v >= 0 && v <= 100)) return;
+  try { await saveExam(keyOf(dealer, eng), dealer, eng, v); e.target.reset(); } catch (err) { msg("warn", "추가하지 못했습니다: " + esc(err.message)); }
+});
+
+/* ---------- 상세 · 점수 수정 ---------- */
+function openSub(id) {
+  const s = S.subs.find((x) => x.id === id); if (!s) return;
+  const rv = S.reviews[id] || {}, its = items(s), sm = s.summary || {};
+  const kv = (k, v) => `<div><span>${k}</span><b>${esc(v) || "—"}</b></div>`;
+  $("dlgForm").innerHTML = `<h2>${TYPE[s.type] || ""} 체크리스트 · ${esc(s.engineer)} (${esc(s.dealer)})</h2>
+    <div class="muted">작성 ${esc(s.createdAt)} · 보고서 PDF는 대리점이 보낸 메일에서 확인할 수 있습니다.</div>
+    <div class="kv">${kv("병원", s.facility)}${kv("장비 모델", (s.model || "") + (s.ret ? " · RET" : ""))}${kv(s.type === "PM" ? "작업일" : "설치일", s.date)}${s.result ? kv("설치 결과", s.result) : ""}
+      ${kv("기록 현황", `항목 ${sm.total ?? "-"} · 적합 ${sm.ok ?? "-"} · 기준 벗어남 ${sm.bad ?? "-"} · 미실시 ${sm.skip ?? "-"} · 미입력 ${sm.none ?? "-"}`)}</div>
+    ${(s.issues || []).length ? `<b style="font-size:13px">확인 필요 항목</b><ul class="iss">${s.issues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : '<div class="notice ok">기준을 벗어나거나 빠진 항목이 없습니다.</div>'}
+    <table style="margin-top:12px"><thead><tr><th>평가 항목</th><th class="n">자동 점수</th><th class="n">최종 점수</th></tr></thead><tbody>
+    ${its.map((it) => `<tr><td>${it.n}. ${esc(it.label)} <span class="muted">(${it.max})</span>${it.auto ? "" : ' <span class="tag t-warn">직접 확인</span>'}${it.why.length ? `<div class="why">${it.why.map(esc).join(" · ")}</div>` : ""}</td>
+      <td class="n">${it.score}</td><td class="n"><input class="score-in" type="number" min="0" max="${it.max}" data-n="${it.n}" value="${it.final}"></td></tr>`).join("")}
+    <tr><td><b>합계</b></td><td class="n">${(s.score || {}).total ?? ""}</td><td class="n"><b id="dTotal">${total(s)}</b></td></tr></tbody></table>
+    <label class="f" style="margin-top:12px">평가 의견<textarea id="dCmt" rows="2">${esc(rv.comment || "")}</textarea></label>
+    <div class="foot"><label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="dExc" ${rv.excluded ? "checked" : ""}> 이 제출 건은 평가에서 제외</label>
+      <div class="row"><button class="btn ghost" value="cancel" type="submit">닫기</button><button class="btn pri" type="button" id="dSave">확인 · 저장</button></div></div>
+    ${rv.by ? `<div class="muted" style="margin-top:6px">마지막 확인: ${esc(rv.by)}</div>` : ""}`;
+  const f = $("dlgForm");
+  f.querySelectorAll("[data-n]").forEach((inp) => inp.addEventListener("input", () => {
+    let t = 0; f.querySelectorAll("[data-n]").forEach((x) => (t += Math.max(0, Math.min(Number(x.max), Number(x.value) || 0)))); $("dTotal").textContent = t;
+  }));
+  $("dSave").onclick = async () => {
+    const its2 = {}; f.querySelectorAll("[data-n]").forEach((x) => (its2[x.dataset.n] = Math.max(0, Math.min(Number(x.max), Number(x.value) || 0))));
+    const data = { items: its2, excluded: $("dExc").checked, comment: $("dCmt").value.trim(), by: S.user.email, at: serverTimestamp() };
+    try { await setDoc(doc(db, "reviews", id), data); S.reviews[id] = { ...data, at: new Date() }; $("dlg").close(); render(); }
+    catch (err) { alert("저장하지 못했습니다: " + err.message); }
+  };
+  $("dlg").showModal();
+}
+
+/* ---------- 내보내기 ---------- */
+function rows() {
+  return [["엔지니어", "대리점", "필기시험", "PM", "설치", "판정", "PM 병원", "PM 작업일", "설치 병원", "설치일"]].concat(
+    people().map((p) => [p.eng, p.dealer, p.exam ?? "", p.PM ? total(p.PM) : "", p.INST ? total(p.INST) : "", verdict(p)[0],
+      p.PM ? p.PM.facility : "", p.PM ? p.PM.date : "", p.INST ? p.INST.facility : "", p.INST ? p.INST.date : ""]));
+}
+$("bCopy").onclick = async () => {
+  const tsv = rows().map((r) => r.map((x) => String(x).replace(/[\t\n]/g, " ")).join("\t")).join("\n");
+  try { await navigator.clipboard.writeText(tsv); $("bCopy").textContent = "복사됨"; setTimeout(() => ($("bCopy").textContent = "표 복사 (엑셀 붙여넣기)"), 1500); }
+  catch (e) { msg("warn", "복사하지 못했습니다. CSV 저장을 써 주세요."); }
+};
+$("bCsv").onclick = () => {
+  const csv = "﻿" + rows().map((r) => r.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  const d = new Date(); a.download = `대리점교육_평가_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.csv`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+</script>
+</body>
+</html>
